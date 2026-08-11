@@ -3,7 +3,7 @@
     xmlns="sap.m">
     <Page id="page" title="{i18n>title}">
      <content>
-     <Input id="_IDGenInput" placeholder="Please enter name"/>
+     <Input id="_IDGenInput" placeholder="Please first name"/>
       <Button id = "_IDGenButton" text="Click Me !!" icon="sap-icon://keyboard-and-mouse" press="onClick"/>
      </content>
     </Page>
