@@ -43,7 +43,7 @@ sap.ui.define([
                 "StudentStream": "Phy"
             }];
 
-            var items = ["1","2","3","4"];
+            var items = ["1", "2", "3", "4"];
             let salesinfo = [{
                 "EBELN": "1000",
                 "EBELP": "0010",
@@ -55,10 +55,60 @@ sap.ui.define([
                 "EBELP": "0010",
                 "MATNR": "102",
                 "NETPR": "110.00"
+            },
+            {
+                "EBELN": "1010",
+                "EBELP": "0020",
+                "MATNR": "110",
+                "NETPR": "120.00"
+            },
+            {
+                "EBELN": "1020",
+                "EBELP": "0010",
+                "MATNR": "101",
+                "NETPR": "90.00"
+            },
+            {
+                "EBELN": "1030",
+                "EBELP": "0010",
+                "MATNR": "102",
+                "NETPR": "160.00"
+            },
+            {
+                "EBELN": "1030",
+                "EBELP": "0020",
+                "MATNR": "110",
+                "NETPR": "95.00"
+            },
+            {
+                "EBELN": "1030",
+                "EBELP": "0030",
+                "MATNR": "101",
+                "NETPR": "110.00"
             }]
 
             var oModel = new JSONModel(salesinfo);
-            this.getView().setModel(oModel,"SalesModel");
+            this.getView().setModel(oModel, "SalesModel");
+            var datalen = this.getView().getModel("SalesModel").getData().length;
+            var discount = this.getView().getModel("SalesModel").getData()[0].NETPR;
+
+            for (let i = 0; i <= datalen; i++) {
+
+                // console.log( this.getView().getModel("SalesModel").getData()[i].NETPR );
+
+
+                var netPrice = parseFloat(oModel.getProperty("/" + i + "/NETPR"));
+                var discountRate = netPrice > 100 ? 0.10 : 0.05;
+                var discountPrice = (netPrice - (netPrice * discountRate)).toFixed(2);
+
+                oModel.setProperty("/" + i + "/DISCOUNT", discountPrice);
+               
+                var stockavl = netPrice > 150 ? "A" : "NA";
+                oModel.setProperty("/" + i + "/STKAVAIL", stockavl);
+
+                //oModel.getProperty("/" + i + "/STKAVAIL") = A ? sap.ui.core.ValueState.Error: sap.ui.core.ValueState.console.warn;
+
+            }
         },
         onSearch() { },
         onchange() { },
@@ -72,6 +122,19 @@ sap.ui.define([
         },
         onPress() {
             MessageBox.show("You have successfully submitted")
+        },
+        onEditClick(){
+           // sap.ui.define(["sap/m/MessageBox"], function (MessageBox) {
+                MessageBox.show(
+                    "This message should appear in the message box.", {
+                    icon: MessageBox.Icon.INFORMATION,
+                    title: "My message box title",
+                    actions: [MessageBox.Action.YES, MessageBox.Action.NO],
+                    emphasizedAction: MessageBox.Action.YES,
+                    onClose: function (oAction) { / * do something * / }
+                }
+                );
+          //  });
         }
     });
 });

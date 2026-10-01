@@ -6,13 +6,21 @@
      <Input id="_IDGenInput" placeholder="{i18n>input}"/>
       <Button id = "_IDGenButton" text="{i18n>click}" icon="sap-icon://keyboard-and-mouse" press="onClick"/>
       <SearchField id="_IDGenSearchField" search="onSearch"/>
-      <Table id="_IDGenTable" headerText="{i18n>theader}" noDataText="{i18n>tblank}" mode="MultiSelect" items="SalesModel>/">
-       
+      <Table id="_IDGenTable" headerText="{i18n>theader}" noDataText="{i18n>tblank}" mode="MultiSelect" items="{SalesModel>/}" growing="true" growingThreshold="5">
+       <headerToolbar>
+       <Toolbar >
+       <ToolbarSpacer />
+        <Button id="iAdd" text="Add" type="Emphasized" press="onSubmitClick"/>
+        <Button id="iEdit" text="Edit" type="Emphasized" press="onEditClick"/>
+       </Toolbar>
+       </headerToolbar>
        <columns>
             <Column> <Text text="{i18n>EBELN}"/> </Column>
             <Column> <Text text="{i18n>EBELP}"/> </Column>
             <Column> <Text text="{i18n>MATNR}"/> </Column>
             <Column> <Text text="{i18n>NETPR}"/> </Column>
+            <Column> <Text text="{i18n>DISCOUNT}"/> </Column>
+            <Column> <Text text="{i18n>STKAVAIL}"/> </Column>
        </columns>
 
         <items>
@@ -22,6 +30,9 @@
             <Text text="{SalesModel>EBELP}"/>
             <Text text="{SalesModel>MATNR}"/>
             <Text text="{SalesModel>NETPR}"/>
+            <Text text="{SalesModel>DISCOUNT}"/>
+            <Text text="{SalesModel>STKAVAIL}"/> 
+            <!--<ObjectStatus text="{SalesModel>STKAVAIL}"/>-->
         </cells>
         </ColumnListItem>
         </items>
