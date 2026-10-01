@@ -3,8 +3,37 @@
     xmlns="sap.m">
     <Page id="page" title="{i18n>title}">
      <content>
-     <Input id="_IDGenInput" placeholder="Please first name"/>
-      <Button id = "_IDGenButton" text="Click Me !!" icon="sap-icon://keyboard-and-mouse" press="onClick"/>
+     <Input id="_IDGenInput" placeholder="{i18n>input}"/>
+      <Button id = "_IDGenButton" text="{i18n>click}" icon="sap-icon://keyboard-and-mouse" press="onClick"/>
+      <SearchField id="_IDGenSearchField" search="onSearch"/>
+      <Table id="_IDGenTable" headerText="{i18n>theader}" noDataText="{i18n>tblank}" mode="MultiSelect" items="SalesModel>/">
+       
+       <columns>
+            <Column> <Text text="{i18n>EBELN}"/> </Column>
+            <Column> <Text text="{i18n>EBELP}"/> </Column>
+            <Column> <Text text="{i18n>MATNR}"/> </Column>
+            <Column> <Text text="{i18n>NETPR}"/> </Column>
+       </columns>
+
+        <items>
+        <ColumnListItem >
+        <cells>
+            <Text text="{SalesModel>EBELN}"/>
+            <Text text="{SalesModel>EBELP}"/>
+            <Text text="{SalesModel>MATNR}"/>
+            <Text text="{SalesModel>NETPR}"/>
+        </cells>
+        </ColumnListItem>
+        </items>
+
+      </Table>
      </content>
+     <footer>
+     <Bar id="_IDGenBar">
+     <contentRight>
+      <Button id="_IDGenButton1" text="{i18n>submit}" press="onPress"></Button>
+     </contentRight>
+     </Bar>
+     </footer>
     </Page>
 </mvc:View>

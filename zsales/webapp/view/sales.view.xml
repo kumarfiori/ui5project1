@@ -1,0 +1,14 @@
+<mvc:View controllerName="zsales.controller.project2"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="sales order">
+    <!-- <Input id="_IDGenInput" placeholder="Enter first name" />
+    <Input id="_IDGenInput1" placeholder="Enter last name" />
+    <Button id="_IDGenButton" text="Enter" press="onClick"/>  -->
+    <footer>
+    <Bar id="_IDGenBar">
+     <Button id="_IDGenButton1" text="Submit"/>
+    </Bar>
+    </footer>
+    </Page>
+</mvc:View>
